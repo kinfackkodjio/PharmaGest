@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaGest | Gestion de pharmacie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div><strong>PharmaGest</strong><small>Gestion de pharmacie</small></div>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+        <nav class="navigation">
+            <button class="menu-btn active" data-page="accueil"><span>▦</span> Tableau de bord</button>
+            <button class="menu-btn" data-page="medicaments"><span>▤</span> Médicaments</button>
+            <button class="menu-btn" data-page="ventes"><span>↗</span> Ventes</button>
+            <button class="menu-btn" data-page="ordonnances"><span>▧</span> Ordonnances</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="side-note">
+                <span class="status-dot"></span>
+                <div><strong>Application locale</strong><small>Données enregistrées sur cet appareil</small></div>
+            </div>
+            <small class="version">PharmaGest · Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ESPACE DE GESTION</p>
+                <h1 id="pageTitle">Tableau de bord</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="today" id="todayDate"></span>
+                <div class="avatar">PG</div>
+            </div>
+        </header>
+
+        <section id="accueil" class="page active">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow light">BIENVENUE SUR PHARMAGEST</p>
+                    <h2>Gérez votre pharmacie simplement.</h2>
+                    <p>Retrouvez ici un aperçu de vos médicaments, ventes et stocks.</p>
+                </div>
+                <div class="welcome-symbol">✚</div>
+            </div>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon blue">▤</span><span class="stat-label">Références médicaments</span></div>
+                    <strong id="totalMedicaments">0</strong>
+                    <small>Médicaments enregistrés</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon green">↗</span><span class="stat-label">Ventes réalisées</span></div>
+                    <strong id="totalVentes">0</strong>
+                    <small>Transactions enregistrées</small>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon orange">₣</span><span class="stat-label">Chiffre d'affaires</span></div>
+                    <strong id="chiffreAffaires">0 FCFA</strong>
+                    <small>Total des ventes enregistrées</small>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div><h3>Alertes de stock</h3><p>Produits dont la quantité est faible</p></div>
+                        <span class="mini-tag">Seuil : 5 unités</span>
+                    </div>
+                    <div id="alertesStock" class="alerts-empty">Aucun médicament en stock faible.</div>
+                </section>
+                <section class="panel quick-panel">
+                    <div class="panel-heading"><div><h3>Accès rapide</h3><p>Les actions les plus utilisées</p></div></div>
+                    <button class="quick-action" data-go="medicaments"><span class="quick-icon blue">＋</span><span><b>Ajouter un médicament</b><small>Enregistrer un nouveau produit</small></span><i>›</i></button>
+                    <button class="quick-action" data-go="ventes"><span class="quick-icon green">↗</span><span><b>Enregistrer une vente</b><small>Mettre à jour le stock</small></span><i>›</i></button>
+                    <button class="quick-action" data-go="ordonnances"><span class="quick-icon purple">▧</span><span><b>Nouvelle ordonnance</b><small>Conserver une prescription</small></span><i>›</i></button>
+                </section>
+            </div>
+        </section>
+
+        <section id="medicaments" class="page">
+            <div class="section-intro"><div><h2>Gestion des médicaments</h2><p>Ajoutez, consultez et gérez les produits de la pharmacie.</p></div></div>
+            <section class="panel form-panel">
+                <div class="panel-heading"><div><h3 id="medicamentFormTitle">Ajouter un médicament</h3><p>Remplissez les informations du produit.</p></div></div>
+                <form id="formMedicament" class="form-grid">
+                    <input type="hidden" id="medicamentEditId">
+                    <label>Nom du médicament<input type="text" id="nomMedicament" placeholder="Ex. Paracétamol" required></label>
+                    <label>Prix de vente (FCFA)<input type="number" id="prixMedicament" min="1" placeholder="Ex. 500" required></label>
+                    <label>Quantité en stock<input type="number" id="quantiteMedicament" min="0" placeholder="Ex. 20" required></label>
+                    <label>Date de péremption<input type="date" id="expirationMedicament" required></label>
+                    <div class="form-actions"><button type="submit" class="primary-btn" id="medicamentSubmit">Enregistrer le médicament</button><button type="button" class="secondary-btn" id="cancelEdit" hidden>Annuler</button></div>
+                </form>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-heading table-heading">
+                    <div><h3>Liste des médicaments</h3><p id="medicamentCount">0 produit enregistré</p></div>
+                    <input type="search" id="rechercheMedicament" class="search-input" placeholder="⌕  Rechercher un médicament...">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Nom du produit</th><th>Prix unitaire</th><th>Stock</th><th>Péremption</th><th>Actions</th></tr></thead>
+                        <tbody id="listeMedicaments"></tbody>
+                    </table>
+                </div>
+                <p id="emptyMedicaments" class="empty-state">Aucun médicament enregistré pour le moment.</p>
+            </section>
+        </section>
+
+        <section id="ventes" class="page">
+            <div class="section-intro"><div><h2>Gestion des ventes</h2><p>Enregistrez les ventes et suivez les montants encaissés.</p></div></div>
+            <section class="panel form-panel">
+                <div class="panel-heading"><div><h3>Nouvelle vente</h3><p>Le stock sera automatiquement diminué après validation.</p></div></div>
+                <form id="formVente" class="form-grid">
+                    <label class="wide-field">Médicament<select id="medicamentVente" required><option value="">Sélectionner un médicament</option></select></label>
+                    <label>Quantité à vendre<input type="number" id="quantiteVente" min="1" step="1" placeholder="Ex. 2" required></label>
+                    <div class="sale-info" id="saleInfo">Sélectionnez un médicament pour voir son prix et son stock.</div>
+                    <div class="form-actions"><button type="submit" class="primary-btn">Enregistrer la vente</button></div>
+                </form>
+            </section>
+            <section class="panel table-panel">
+                <div class="panel-heading"><div><h3>Historique des ventes</h3><p>Liste des transactions enregistrées.</p></div></div>
+                <div class="table-wrap">
+                    <table><thead><tr><th>Médicament</th><th>Quantité</th><th>Prix unitaire</th><th>Montant total</th><th>Date</th></tr></thead><tbody id="listeVentes"></tbody></table>
+                </div>
+                <p id="emptyVentes" class="empty-state">Aucune vente enregistrée pour le moment.</p>
+            </section>
+        </section>
+
+        <section id="ordonnances" class="page">
+            <div class="section-intro"><div><h2>Gestion des ordonnances</h2><p>Enregistrez les prescriptions des patients.</p></div></div>
+            <section class="panel form-panel">
+                <div class="panel-heading"><div><h3>Nouvelle ordonnance</h3><p>Les ordonnances sont conservées séparément des ventes.</p></div></div>
+                <form id="formOrdonnance" class="form-grid">
+                    <label>Nom du patient<input type="text" id="nomPatient" placeholder="Nom du patient" required></label>
+                    <label>Date de l'ordonnance<input type="date" id="dateOrdonnance" required></label>
+                    <label>Médicament prescrit<select id="medicamentOrdonnance" required><option value="">Sélectionner un médicament</option></select></label>
+                    <label>Quantité prescrite<input type="number" id="quantiteOrdonnance" min="1" step="1" placeholder="Ex. 1" required></label>
+                    <div class="form-actions"><button type="submit" class="primary-btn">Enregistrer l'ordonnance</button></div>
+                </form>
+            </section>
+            <section class="panel table-panel">
+                <div class="panel-heading"><div><h3>Liste des ordonnances</h3><p>Historique des prescriptions enregistrées.</p></div></div>
+                <div class="table-wrap">
+                    <table><thead><tr><th>Patient</th><th>Date</th><th>Médicament</th><th>Quantité</th></tr></thead><tbody id="listeOrdonnances"></tbody></table>
+                </div>
+                <p id="emptyOrdonnances" class="empty-state">Aucune ordonnance enregistrée pour le moment.</p>
+            </section>
+        </section>
+
+        <footer class="footer">PharmaGest · Projet universitaire INF273 · Interface de démonstration</footer>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
